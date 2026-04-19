@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <title>Borix - Personal Portfolio Website Template</title>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+  />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+  />
+  <link rel="stylesheet" href="assets/libs/swiper/swiper.min.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/output.css" />
+</head>
+<body>
+  <div class="loader-container fixed inset-0 w-full h-full flex items-center justify-center bg-black text-white z-[9999] overflow-hidden" id="progressLoader">
+    <div class="progress-bar-container w-4/5 h-1 bg-white/15 relative mb-5">
+      <div class="progress-bar bg-primary h-1" id="progressBar"></div>
+      <h2 class="percentage-text text-[24px] sm:text-[64px] font-bold absolute -top-10 sm:top-[-90px]" id="percentageText">0</h2>
+    </div>
+    <h3 class="loading-text heading-h6 absolute z-10 bottom-6 left-1/2 -translate-x-1/2 text-center">
+      SETTING UP <br /> YOUR EXPERIENCE
+    </h3>
+  </div>
+  <div class="loader-bg-parts flex fixed inset-0 w-full h-full z-[9998] overflow-hidden" id="bgPartsLoader">
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+  </div>
+  <header id="js-header" class="fixed md:top-4 top-0 left-0 w-full z-[998] flex items-center justify-center md:p-0 p-4 duration-500">
+    <div class="flex items-center md:justify-center justify-between gap-12 bg-transparent md:py-1 md:pr-1 pl-4 border border-white/25 rounded-50 md:w-auto w-full backdrop-blur-[50px] duration-1000">
+      <a href="./" class="flex simple-logo">
+        <img src="assets/img/logo.webp" alt="logo" class="h-4 w-auto object-contain logo">
+      </a>
+      <a href="./" class="flex overlay-logo">
+        <img src="assets/img/logo.webp" alt="logo" class="h-4 w-auto object-contain">
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <div class="relative group">
+          <div 
+            class="small font-medium flex items-center gap-1 text-white/75 hover:text-white duration-300 cursor-pointer"
+          >
+            <span class="font-medium">Style</span>
+            <i class="ph ph-caret-down text-[16px] text-white/75"></i>
+          </div>
+          <div
+            class="absolute top-6 left-0 min-w-[230px] rounded-12 !bg-white py-2 flex flex-col opacity-0 invisible group-hover:visible group-hover:opacity-100 duration-300 shadow-lg z-10"
+          >
+            <a href="/" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 1 <span class="font-normal ">(Minimal)</span>
+            </a>
+            <a href="/" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 2 <span class="font-normal ">(CV/Resume)</span>
+            </a>
+            <a href="./" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 3 <span class="font-normal ">(Modern)</span>
+            </a>
+          </div>
+        </div>
+        <a href="#about-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          About
+        </a>
+        <a href="work.html" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Work
+        </a>
+        <a href="#testimonial-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Testimonials
+        </a>
+        <a href="#services-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Services
+        </a>
+        <a href="blog.html" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Blog
+        </a>
+      </nav>
+      <div class="hidden md:flex">
+        <a href="./" class="theme-btn btn-small">
+          Contact
+        </a>
+      </div>
+      <button title="Overlay Menu" type="button" class="overlay-menu-btn bg-lightBg md:hidden flex items-center justify-center size-10 duration-1000 rounded-full">
+        <i class="ph ph-list text-[24px] text-black/50 duration-300"></i>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-bottom-bar fixed bottom-0 left-0 flex items-stretch gap-4 w-full bg-white/60 backdrop-blur-lg p-4 z-40 duration-500 md:hidden">
+    <a href="work.html" class="theme-btn theme-btn-outline btn-small !py-2 w-full">
+      Check My Works
+    </a>
+    <a href="" class="theme-btn btn-small !py-2 w-full">
+      Let’s Collaborate
+    </a>
+  </div>
+  <div class="mobile-overlay fixed top-[74px] -left-full z-40 w-full h-full overflow-y-auto max-h-dvh duration-500 bg-black">
+    <div class='flex flex-col p-4 pt-6 gap-10'>
+      <div class="flex flex-col gap-2">
+        <details class="flex flex-col">
+          <summary
+            class="heading-h5 !text-[32px] uppercase flex items-center gap-4 text-white duration-300 cursor-pointer"
+          >
+            <span class="font-bold">Style</span>
+            <i class="ph ph-caret-down text-[32px]"></i>
+          </summary>
+          <div class="flex flex-col gap-2 pl-4 mt-2">
+            <a href="/" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 1 <span class="font-normal ">(Minimal)</span>
+            </a>
+            <a href="/" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 2 <span class="font-normal ">(CV/Resume)</span>
+            </a>
+            <a href="./" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 3 <span class="font-normal ">(Modern)</span>
+            </a>
+          </div>
+        </details>
+        <a href="#about-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          About
+        </a>
+        <a href="work.html" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Work
+        </a>
+        <a href="#testimonial-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Testimonials
+        </a>
+        <a href="#services-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Services
+        </a>
+        <a href="blog.html" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Blog
+        </a>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <a href="./" class="flex group">
+          <i class="ph ph-instagram-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-dribbble-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-behance-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-linkedin-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fixed z-[100] bottom-8 left-8 hidden md:inline-block group">
+    <button title="Dropdown" class="flex items-center justify-center w-14 h-14 bg-[#dbdbdb] rounded-full duration-500 hover:bg-black group">
+      <i class="ph ph-list text-[32px] text-black/50 duration-500 group-hover:text-white"></i>
+    </button>
+    <div class="absolute bottom-[50px] -left-full opacity-0 duration-500 pb-2 invisible group-hover:opacity-100 group-hover:left-0 group-hover:visible">
+      <div class="drop-down-list flex flex-col gap-2 bg-black py-6 px-8 rounded-3xl w-96">
+        <p class="text-white/50 uppercase font-semibold small mb-2">
+          Table of contents
+        </p>
+        <a href="#details-intro" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">Introduction</span>
+        </a>
+        <a href="#responsive-design" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">What is Responsive Design?</span>
+        </a>
+        <a href="#importance-of-responsive" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">The Importance of Responsive Design</span>
+        </a>
+        <a href="#principles-of-responsive" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">Key Principles of Responsive Design</span>
+        </a>
+        <a href="#practices-for-responsive" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">Best Practices for Responsive Design</span>
+        </a>
+        <a href="#conclusion" class="flex gap-3 text-white base pl-3 hover:opacity-75 duration-300">
+          <span class="w-1.5 h-1.5 bg-white rounded-full mt-2.5"></span>
+          <span class="font-semibold flex-1">Conclusion</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section data-theme="light" class="md:my-40 mt-[100px] mb-20">
+    <div class="container">
+      <div id="details-intro" class="flex flex-col md:mb-20 mb-10">
+        <div data-animate="up" data-delay="5.2" class="flex md:hidden items-center flex-wrap gap-2 mb-4">
+          <div class="tag-black">
+            <p>Responsive Design</p>
+          </div>
+        </div>
+        <h1 data-animate="heading1" data-delay="5.3" class="heading-h2 uppercase text-black inline">The Art of Responsive Design — Adapting for All Devices</h1>
+        <div data-animate="up" data-delay="5.4" class="grid grid-cols-2 md:flex md:flex-wrap items-center justify-between gap-x-6 gap-y-4 md:my-20 mt-4 mb-10">
+          <div class="hidden md:flex items-center flex-wrap gap-2">
+            <div class="tag-black">
+              <p>Responsive Design</p>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <p class="uppercase text-black font-bold">
+              Published
+            </p>
+            <p class="base text-black/75">
+              Aug 22, 2024
+            </p>
+          </div>
+          <div class="flex flex-col">
+            <p class="uppercase text-black font-bold">
+              Reading Time
+            </p>
+            <p class="base text-black/75">
+              5 Min
+            </p>
+          </div>
+          <div class="col-span-2 flex flex-col gap-2">
+            <p class="uppercase text-black font-bold">
+              SHARE
+            </p>
+            <div class="flex items-center flex-wrap gap-4">
+              <a href="./" class="flex group">
+                <i class="ph ph-instagram-logo text-[24px] text-black/50 duration-300 group-hover:text-black"></i>
+              </a>
+              <a href="./" class="flex group">
+                <i class="ph ph-dribbble-logo text-[24px] text-black/50 duration-300 group-hover:text-black"></i>
+              </a>
+              <a href="./" class="flex group">
+                <i class="ph ph-behance-logo text-[24px] text-black/50 duration-300 group-hover:text-black"></i>
+              </a>
+              <a href="./" class="flex group">
+                <i class="ph ph-linkedin-logo text-[24px] text-black/50 duration-300 group-hover:text-black"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="flex rounded-24 overflow-hidden">
+          <img data-animate="zoom" src="assets/img/blog-details-image.webp" alt="blog image" class="w-full h-auto aspect-[7/4] object-cover object-center">
+        </div>
+      </div>
+      <div class="flex flex-col gap-10 md:gap-20">
+        <div class="flex flex-col gap-4">
+          <p data-animate="up" class="extra-large text-black/75 w-full md:w-[65%] lg:w-1/2 ml-auto">
+            In today's digital age, where users interact with websites on a wide array of devices, from smartphones and tablets to desktops and large-screen displays, creating a website that looks and functions well across all these platforms is essential. This is where responsive design comes into play.
+          </p>
+        </div>
+        <div id="responsive-design" class="flex flex-col gap-2 lg:gap-0">
+          <h2 data-animate="heading1" class="heading-h3 uppercase text-black w-full md:w-[65%] lg:w-1/2">What is Responsive Design?</h2>
+          <div class="flex flex-col gap-4">
+            <p data-animate="up" class="base text-black/75 w-full md:w-[65%] lg:w-1/2 ml-auto">
+              Responsive design is a web design approach that ensures a website's layout and content adapt smoothly to different screen sizes and devices. The goal is to provide an optimal viewing experience—easy reading and navigation with a minimum of resizing, panning, and scrolling—across a wide range of devices.
+            </p>
+          </div>
+        </div>
+        <div id="importance-of-responsive" class="flex flex-col gap-6 lg:gap-0">
+          <h2 data-animate="heading1" class="heading-h3 uppercase text-black w-full md:w-[65%] lg:w-1/2">The Importance of Responsive Design</h2>
+          <div class="flex">
+            <div class="flex flex-col gap-10 w-full md:w-[65%] lg:w-1/2 ml-auto">
+              <div class="flex overflow-hidden rounded-24">
+                <img data-animate="zoom" class="w-full h-auto aspect-[5/3] object-cover" src="assets/img/blog-details-image2.webp" alt="blog details image">
+              </div>
+              <div class="flex flex-col gap-6 md:gap-10">
+                <p data-animate="up" class="base text-black/75">
+                  With the increasing diversity in device usage, responsive design is no longer optional; it's a necessity. Here’s why:
+                </p>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    1. Mobile Traffic Dominance
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Over half of global web traffic now comes from mobile devices. Without a responsive design, your website may provide a poor experience on these devices, leading to high bounce rates and lost opportunities.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    2. Improved User Experience
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    A responsive website adjusts to the user’s screen size, offering a seamless experience regardless of the device. This user-centered approach increases engagement and satisfaction.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    3. SEO Benefits
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Google has emphasized the importance of mobile-friendly websites by introducing mobile-first indexing. Responsive design helps improve your search engine rankings by ensuring that your website is optimized for mobile users.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    4. Cost Efficiency
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Maintaining separate desktop and mobile sites can be costly and time-consuming. A responsive design eliminates the need for multiple versions of your site, streamlining development and maintenance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="principles-of-responsive" class="flex flex-col gap-6 lg:gap-0">
+          <h2 data-animate="heading1" class="heading-h3 uppercase text-black w-full md:w-[65%] lg:w-1/2">Key Principles of Responsive Design</h2>
+          <div class="flex">
+            <div class="flex flex-col gap-10 w-full md:w-[65%] lg:w-1/2 ml-auto">
+              <div class="flex overflow-hidden rounded-24">
+                <img data-animate="zoom" class="w-full h-auto aspect-[5/3] object-cover" src="assets/img/blog-details-image3.webp" alt="blog details image">
+              </div>
+              <div class="flex flex-col gap-6 md:gap-10">
+                <p data-animate="up" class="base text-black/75">
+                    To master the art of responsive design, there are several key principles that designers and developers should follow:
+                </p>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    1. Fluid Grids
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Instead of using fixed-width layouts, responsive design relies on fluid grids that scale based on the user's screen size. This means elements on the page resize proportionally, creating a consistent look across devices.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    2. Flexible Images
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Images need to adapt to different screen sizes without compromising quality. Using CSS techniques like max-width: 100%, images can scale within the confines of their containers.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    3. Media Queries
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Media queries in CSS allow you to apply different styles based on the characteristics of the device, such as its width, height, and resolution. This ensures that your design adapts to the specific needs of each device.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    4. Viewport Meta Tag
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    The viewport meta tag is essential for controlling the layout on mobile browsers. It ensures that your website scales correctly on mobile devices by defining how the viewport should be displayed.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    5. Responsive Typography
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Text needs to be legible across all devices. Use relative units like em or rem instead of pixels for font sizes, and consider adjusting line height and spacing for different screen sizes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="practices-for-responsive" class="flex flex-col gap-6 lg:gap-0">
+          <h2 data-animate="heading1" class="heading-h3 uppercase text-black w-full md:w-[65%] lg:w-1/2">Best Practices for Responsive Design</h2>
+          <div class="flex">
+            <div class="flex flex-col gap-10 w-full md:w-[65%] lg:w-1/2 ml-auto">
+              <div class="flex overflow-hidden rounded-24">
+                <img data-animate="zoom" class="w-full h-auto aspect-[5/3] object-cover" src="assets/img/blog-details-image4.webp" alt="blog details image">
+              </div>
+              <div class="flex flex-col gap-6 md:gap-10">
+                <p data-animate="up" class="base text-black/75">
+                  To ensure your responsive design is effective, consider the following best practices:
+                </p>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    1. Mobile-First Design
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    Start designing for the smallest screen size first, then scale up for larger devices. This approach ensures a strong focus on essential content and functionality.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    2. Content Prioritization
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    On smaller screens, space is limited. Prioritize the most important content and features to ensure users get the information they need without unnecessary clutter.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    3. Touch-Friendly Design
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    For mobile users, touch is the primary form of interaction. Ensure buttons and links are large enough to be easily tapped, and avoid elements that require hover actions.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <h3 data-animate="up" class="heading-h5 uppercase text-black">
+                    4. Continuous Testing
+                  </h3>
+                  <p data-animate="up" class="base text-black/75 pl-6">
+                    As new devices and screen sizes are constantly being released, regular testing of your responsive design is crucial. Continuously test and refine your design to maintain a seamless experience.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="conclusion" class="flex flex-col gap-6 lg:gap-0">
+          <h2 data-animate="heading1" class="heading-h3 uppercase text-black w-full md:w-[65%] lg:w-1/2">Conclusion</h2>
+          <div class="flex">
+            <div class="flex flex-col gap-10 w-full md:w-[65%] lg:w-1/2 ml-auto">
+              <p data-animate="up" class="extra-large text-black/75">
+                Responsive design is more than just a trend—it's a fundamental aspect of modern web design. By mastering the art of responsive design, you can create websites that provide a superior user experience, perform well across all devices, and stand the test of time. Whether you’re a designer, developer, or business owner, embracing responsive design is key to staying competitive in the digital landscape.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-theme="light" class="md:my-32 my-20">
+    <div class="container">
+      <h2 data-animate="heading1" class="heading-h3 text-black uppercase text-center w-full md:max-w-[600px] mx-auto">Other posts you may enjoy</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 md:gap-y-20 gap-y-10 md:my-20 my-10">
+        <div class="flex flex-col gap-6">
+          <a href="blog-details.html" class="flex w-full">
+            <img src="assets/img/blog-img1.webp" alt="blog image" class="w-full h-auto aspect-[5/3] object-cover object-center rounded-[24px]">
+          </a>
+          <div class="flex flex-col gap-4 w-full">
+            <div class="flex items-center flex-wrap gap-2">
+              <div class="tag-black">
+                <p>INSIGHTS</p>
+              </div>
+            </div>
+            <a href="blog-details.html" class="heading-h5 uppercase text-black duration-500 hover:text-primary">
+              Improve User Experience with Microinteractions
+            </a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-6">
+          <a href="blog-details.html" class="flex w-full">
+            <img src="assets/img/blog-img3.webp" alt="blog image" class="w-full h-auto aspect-[5/3] object-cover object-center rounded-[24px]">
+          </a>
+          <div class="flex flex-col gap-4 w-full">
+            <div class="flex items-center flex-wrap gap-2">
+              <div class="tag-black">
+                <p>INSIGHTS</p>
+              </div>
+            </div>
+            <a href="blog-details.html" class="heading-h5 uppercase text-black duration-500 hover:text-primary">
+              Improve User Experience with Microinteractions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer data-theme="dark" class="relative bg-black pt-10 pb-[114px] sm:pb-20 md:pb-10">
+    <div class="footer-marquee bg-white/10 absolute w-full left-0 lg:bottom-[154px] xl:bottom-[184px] md:bottom-[123px] sm:bottom-[136px] 2xs:bottom-[168px] xs:bottom-[150px] bottom-[146px] z-10 overflow-hidden backdrop-blur-[25px]">
+      <div class="marquee-slider flex">
+        <ul class="marquee-list flex flex-nowrap gap-10 p-1.5">
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-menu hidden md:flex items-center justify-between flex-wrap">
+        <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Home</a>
+        <a href="#about-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">About</a>
+        <a href="work.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Work</a>
+        <a href="#testimonial-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Testimonials</a>
+        <a href="#services-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Services</a>
+        <a href="blog.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Blog</a>
+        <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Contact</a>
+      </div>
+      <div class="flex md:hidden justify-between">
+        <div class="footer-menu flex flex-col gap-2">
+          <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Home</a>
+          <a href="#about-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">About</a>
+          <a href="work.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Work</a>
+          <a href="#testimonial-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Testimonials</a>
+        </div>
+        <div class="footer-menu flex flex-col gap-2">
+          <a href="#services-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Services</a>
+          <a href="blog.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Blog</a>
+          <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Contact</a>
+        </div>
+      </div>
+      <div class="flex justify-between md:flex-row flex-col md:py-40 py-10 gap-6">
+        <h3 class='heading-h5 text-white md:w-[40%] w-full uppercase'>
+          Join my 5-day email series for exclusive tips
+        </h3>
+        <form class="flex flex-col gap-4 md:w-1/2 w-full">
+          <input 
+            class="base text-white bg-white/10 py-3 px-6 rounded-50 outline-none duration-500 placeholder:text-white/50 focus:outline-none focus:bg-white/25"
+            type='email' 
+            name='email' 
+            autocomplete="email"
+            placeholder='Enter your email'
+          />
+          <button type="submit" class='theme-btn btn-small !text-[16px] w-full'>
+            Get Exclusive Tips
+          </button>
+          <p class='text-white/50'>
+            No spam, just pure value-packed content.
+          </p>
+        </form>
+      </div>
+      <div class="flex justify-between flex-wrap gap-6 md:pb-20 pb-10">
+        <p class="text-white/75">
+          © <span id="current-year"></span><br />
+          <a 
+            rel="noopener" 
+            href="/" 
+            target="_blank" 
+            class="text-primary font-bold duration-300 hover:text-white"
+          >
+            ZAISH
+          </a>
+        </p>
+        <p class="text-white/75">
+          Designed & Developed<br /> by 
+          <a 
+            rel="noopener"
+            href="/" 
+            target="_blank"
+            class="text-primary font-bold duration-300 hover:text-white"
+          >
+            ZAISH
+          </a>
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="./" class="flex group">
+            <i class="ph ph-instagram-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-dribbble-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-behance-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-linkedin-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+        </div>
+      </div>
+      <a href="./" class="flex">
+        <img src="assets/img/logo.webp" alt="logo" class="w-full h-auto object-contain" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script src="assets/libs/swiper/swiper-min.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script src="assets/js/animation.js"></script>
+  <script src="assets/js/loader.js"></script>
+</body>
+</html>

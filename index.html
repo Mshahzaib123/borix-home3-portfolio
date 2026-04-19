@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <title>Borix - Personal Portfolio Website Template</title>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+  />
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+  />
+  <link rel="stylesheet" href="assets/libs/swiper/swiper.min.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/output.css" />
+</head>
+<body>
+  <div class="loader-container fixed inset-0 w-full h-full flex items-center justify-center bg-black text-white z-[9999] overflow-hidden" id="progressLoader">
+    <div class="progress-bar-container w-4/5 h-1 bg-white/15 relative mb-5">
+      <div class="progress-bar bg-primary h-1" id="progressBar"></div>
+      <h2 class="percentage-text text-[24px] sm:text-[64px] font-bold absolute -top-10 sm:top-[-90px]" id="percentageText">0</h2>
+    </div>
+    <h3 class="loading-text heading-h6 absolute z-10 bottom-6 left-1/2 -translate-x-1/2 text-center">
+      SETTING UP <br /> YOUR EXPERIENCE
+    </h3>
+  </div>
+  <div class="loader-bg-parts flex fixed inset-0 w-full h-full z-[9998] overflow-hidden" id="bgPartsLoader">
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+    <div class="bg-part h-full w-1/4 bg-black"></div>
+  </div>
+  <header id="js-header" class="fixed md:top-4 top-0 left-0 w-full z-[998] flex items-center justify-center md:p-0 p-4 duration-500">
+    <div class="flex items-center md:justify-center justify-between gap-12 bg-transparent md:py-1 md:pr-1 pl-4 border border-white/25 rounded-50 md:w-auto w-full backdrop-blur-[50px] duration-1000">
+      <a href="./" class="flex simple-logo">
+        <img src="assets/img/logo.webp" alt="logo" class="h-4 w-auto object-contain logo">
+      </a>
+      <a href="./" class="flex overlay-logo">
+        <img src="assets/img/logo.webp" alt="logo" class="h-4 w-auto object-contain">
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <div class="relative group">
+          <div 
+            class="small font-medium flex items-center gap-1 text-white/75 hover:text-white duration-300 cursor-pointer"
+          >
+            <span class="font-medium">Style</span>
+            <i class="ph ph-caret-down text-[16px] text-white/75"></i>
+          </div>
+          <div
+            class="absolute top-6 left-0 min-w-[230px] rounded-12 !bg-white py-2 flex flex-col opacity-0 invisible group-hover:visible group-hover:opacity-100 duration-300 shadow-lg z-10"
+          >
+            <a href="/" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 1 <span class="font-normal ">(Minimal)</span>
+            </a>
+            <a href="/" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 2 <span class="font-normal ">(CV/Resume)</span>
+            </a>
+            <a href="./" class="base font-semibold w-full !text-black/75 bg-transparent hover:!text-black hover:!bg-black/10 py-2 px-4 rounded-full">
+              Style 3 <span class="font-normal ">(Modern)</span>
+            </a>
+          </div>
+        </div>
+        <a href="#about-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          About
+        </a>
+        <a href="work.html" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Work
+        </a>
+        <a href="#testimonial-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Testimonials
+        </a>
+        <a href="#services-sec" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Services
+        </a>
+        <a href="blog.html" class="small font-medium flex text-white/75 hover:text-white duration-300">
+          Blog
+        </a>
+      </nav>
+      <div class="hidden md:flex">
+        <a href="./" class="theme-btn btn-small">
+          Contact
+        </a>
+      </div>
+      <button title="Overlay Menu" type="button" class="overlay-menu-btn bg-lightBg md:hidden flex items-center justify-center size-10 duration-1000 rounded-full">
+        <i class="ph ph-list text-[24px] text-black/50 duration-300"></i>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-bottom-bar fixed bottom-0 left-0 flex items-stretch gap-4 w-full bg-white/60 backdrop-blur-lg p-4 z-40 duration-500 md:hidden">
+    <a href="work.html" class="theme-btn theme-btn-outline btn-small !py-2 w-full">
+      Check My Works
+    </a>
+    <a href="" class="theme-btn btn-small !py-2 w-full">
+      Let’s Collaborate
+    </a>
+  </div>
+  <div class="mobile-overlay fixed top-[74px] -left-full z-40 w-full h-full overflow-y-auto max-h-dvh duration-500 bg-black">
+    <div class='flex flex-col p-4 pt-6 gap-10'>
+      <div class="flex flex-col gap-2">
+        <details class="flex flex-col">
+          <summary
+            class="heading-h5 !text-[32px] uppercase flex items-center gap-4 text-white duration-300 cursor-pointer"
+          >
+            <span class="font-bold">Style</span>
+            <i class="ph ph-caret-down text-[32px]"></i>
+          </summary>
+          <div class="flex flex-col gap-2 pl-4 mt-2">
+            <a href="/" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 1 <span class="font-normal ">(Minimal)</span>
+            </a>
+            <a href="/" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 2 <span class="font-normal ">(CV/Resume)</span>
+            </a>
+            <a href="./" class="heading-h4 uppercase text-white hover:text-primary duration-300">
+              Style 3 <span class="font-normal ">(Modern)</span>
+            </a>
+          </div>
+        </details>
+        <a href="#about-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          About
+        </a>
+        <a href="work.html" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Work
+        </a>
+        <a href="#testimonial-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Testimonials
+        </a>
+        <a href="#services-sec" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Services
+        </a>
+        <a href="blog.html" class="heading-h5 !text-[32px] uppercase text-white hover:text-primary duration-300">
+          Blog
+        </a>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <a href="./" class="flex group">
+          <i class="ph ph-instagram-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-dribbble-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-behance-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+        <a href="./" class="flex group">
+          <i class="ph ph-linkedin-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section data-theme="dark" class="section relative pt-24 pb-20 md:pb-40 after:content-[''] after:absolute after:top-0 after:left-0 after:md:w-[512px] after:w-[300px] after:md:h-[512px] after:h-[300px] after:rounded-full after:bg-primary after:md:blur-[200px] after:blur-[120px] after:z-[2]">
+    <img class="absolute top-0 left-0 w-full h-full object-cover" src="assets/img/hero-bg.webp" alt="hero bg">
+    <div class="hero-marquee bg-white/10 backdrop-blur-[25px] absolute left-0 2xl:bottom-[374px] xl:bottom-[408px] lg:bottom-[345px] lg:top-auto md:top-[442px] sm:top-[410px] top-[400px] sm:bottom-auto w-full overflow-hidden z-20">
+      <div class="marquee-slider flex">
+        <ul class="marquee-list flex flex-nowrap gap-10 p-1.5">
+        </ul>
+      </div>
+    </div>
+    <div class="container relative z-10">
+      <div class="flex items-center lg:flex-row flex-col gap-10 lg:gap-6">
+        <div class="lg:w-[75%] w-full">
+          <h1 class='mb-4 lg:mb-8'>
+            <div class='flex items-center gap-[30px]'>
+              <span data-animate="heading1" data-delay="5.3" class='heading-h1 uppercase text-white inline'>I Bring</span>
+              <p data-animate="down" data-delay="5.5" class='base text-white/75 lg:w-[282px] lg:block hidden'>
+                Crafting designs that tell your story with creativity and impact.
+              </p>
+            </div>
+            <span data-animate="heading1" data-delay="5.3" class="heading-h1 uppercase text-white inline-block">Ideas to Life</span>
+          </h1>
+          <div data-animate="up" data-up-from="100%" data-delay="5.3" class="flex flex-col items-start gap-8 lg:gap-10">
+            <p class='base text-white/75 block lg:hidden'>
+              Crafting designs that tell your story with creativity and impact.
+            </p>
+            <a 
+              href="work.html" 
+              class="theme-btn btn-large"
+            >
+              Check My Works
+            </a>
+          </div>
+        </div>
+        <div class="relative lg:w-[25%] sm:w-[60%] sm:ml-auto lg:ml-0 w-full flex justify-end rounded-24 overflow-hidden">
+          <div data-animate='overlay' data-delay="5.7" class="absolute top-0 left-0 w-full h-full z-10 bg-lightBg2"></div>
+          <img 
+            class="w-full 2xl:h-[496px] sm:h-auto aspect-square sm:aspect-auto rounded-24 object-cover object-top" 
+            src="assets/img/hero-image.webp" 
+            alt="hero image"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="light" id="about-sec" class="section relative md:pt-[172px] md:pb-[148px] py-20 overflow-hidden">
+    <div class="container">
+      <h2 data-animate="color-change" class="relative z-30 heading-h3 text-black/15 md:mb-20 mb-10">Hi, I'm Kai Archer, a web designer passionate about transforming your ideas into stunning digital experiences. My mission is to create websites that are not only visually captivating but also incredibly user-friendly.</h2>
+      <div class="flex flex-col md:flex-row md:items-end justify-between">
+        <div class="relative z-30 lg:w-1/4 md:w-[40%] sm:w-1/2 w-full h-auto md:mb-0 mb-4 rounded-24 overflow-hidden">
+          <img 
+            class="aspect-square sm:aspect-auto w-full h-full object-cover md:object-center object-top" 
+            src="assets/img/hero-image.webp" 
+            alt="hero image"
+          />
+        </div>
+        <div class="relative z-30 md:w-[40%] w-full">
+          <div class="about-marquee about-marquee-mobile flex sm:hidden w-full overflow-hidden mb-2 z-20">
+            <div class="marquee-slider flex">
+              <ul class="marquee-list flex flex-nowrap gap-4">
+              </ul>
+            </div>
+          </div>
+          <p class="base text-black/75 mb-8">
+            With a strong eye for detail and a deep understanding of user behavior, I ensure that every website I design is intuitive and engaging. I blend creativity with the latest industry standards to deliver websites that look fantastic and perform flawlessly on any device.
+          </p>
+          <button class="theme-btn btn-small">
+            Download Resume
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="absolute hidden sm:flex flex-col justify-between left-0 sm:bottom-[410px] md:bottom-[440px] 2xs:bottom-[246px] bottom-[290px] sm:h-auto h-[476px]">
+      <div class="about-marquee about-marquee-1 w-full overflow-hidden z-20">
+        <div class="marquee-slider flex">
+          <ul class="marquee-list flex flex-nowrap gap-4">
+          </ul>
+        </div>
+      </div>
+      <div class="about-marquee about-marquee-2 w-full overflow-hidden z-20">
+        <div class="marquee-slider flex">
+          <ul class="marquee-list flex flex-nowrap gap-4">
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="light" class="section overflow-hidden" id="works-sec">
+    <div class="container">
+      <h2 class="heading-h3 text-black md:mb-20 mb-10 uppercase text-center max-w-[200px] md:max-w-[500px] mx-auto">
+        <span data-animate="heading1" class="font-bold inline">Selected Works</span> <sub data-animate='opacity' data-delay="0.5" data-opacity-to="0.25">x5</sub>
+      </h2>
+    </div>
+    <div id="portfolio-cards" class="flex flex-col portfolio-cards relative lg:h-screen">
+      <div class="project-card portfolio-card-0 w-full">
+        <a href="work-details.html" class="flex">
+          <img 
+            class="w-full aspect-[6/4] lg:aspect-auto lg:h-screen h-auto object-cover object-center" 
+            src="assets/img/project-img1.webp" 
+            alt="Urban Echoes" 
+          />
+        </a>
+        <div class="container relative">
+          <div class="project-card-content absolute left-4 sm:bottom-6 bottom-4 flex items-center justify-between bg-white/50 lg:py-2 lg:pr-2 lg:pl-6 p-4 pt-3 rounded-16 backdrop-blur-[50px]">
+            <div class="flex lg:items-center items-start lg:flex-row flex-col lg:gap-6 gap-2">
+              <h3 class="heading-h5 text-black uppercase duration-500 hover:text-primary">
+                Urban Echoes
+              </h3>
+              <div class="flex items-center flex-wrap flex-1 gap-2">
+                <div class="tag-black"><p>Visual Branding & Identity</p></div>
+                <div class="tag-black"><p>Visual Branding</p></div>
+                <div class="tag-black"><p>Identity</p></div>
+              </div>
+            </div>
+            <a href="work-details.html" class="size-[60px] sm:flex hidden items-center justify-center bg-transparent rounded-full border border-black duration-500 hover:bg-black group">
+              <i class="ph ph-arrow-right text-[32px] leading-7 text-black group-hover:text-white mt-0.5 duration-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card portfolio-card-1 w-full">
+        <a href="work-details.html" class="flex">
+          <img 
+            class="w-full aspect-[6/4] lg:aspect-auto lg:h-screen h-auto object-cover object-center" 
+            src="assets/img/project-img8.webp" 
+            alt="NeuroNet" 
+          />
+        </a>
+        <div class="container relative">
+          <div class="project-card-content absolute left-4 sm:bottom-6 bottom-4 flex items-center justify-between bg-white/50 lg:py-2 lg:pr-2 lg:pl-6 p-4 pt-3 rounded-16 backdrop-blur-[50px]">
+            <div class="flex lg:items-center items-start lg:flex-row flex-col lg:gap-6 gap-2">
+              <h3 class="heading-h5 text-black uppercase duration-500 hover:text-primary">
+                NeuroNet
+              </h3>
+              <div class="flex items-center flex-wrap flex-1 gap-2">
+                <div class="tag-black"><p>Visual Branding & Identity</p></div>
+                <div class="tag-black"><p>Visual Branding</p></div>
+                <div class="tag-black"><p>Identity</p></div>
+              </div>
+            </div>
+            <a href="work-details.html" class="size-[60px] sm:flex hidden items-center justify-center bg-transparent rounded-full border border-black duration-500 hover:bg-black group">
+              <i class="ph ph-arrow-right text-[32px] leading-7 text-black group-hover:text-white mt-0.5 duration-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card portfolio-card-2 w-full">
+        <a href="work-details.html" class="flex">
+          <img 
+            class="w-full aspect-[6/4] lg:aspect-auto lg:h-screen h-auto object-cover object-center" 
+            src="assets/img/project-img3.webp" 
+            alt="Gourmet Delight" 
+          />
+        </a>
+        <div class="container relative">
+          <div class="project-card-content absolute left-4 sm:bottom-6 bottom-4 flex items-center justify-between bg-white/50 lg:py-2 lg:pr-2 lg:pl-6 p-4 pt-3 rounded-16 backdrop-blur-[50px]">
+            <div class="flex lg:items-center items-start lg:flex-row flex-col lg:gap-6 gap-2">
+              <h3 class="heading-h5 text-black uppercase duration-500 hover:text-primary">
+                Gourmet Delight
+              </h3>
+              <div class="flex items-center flex-wrap flex-1 gap-2">
+                <div class="tag-black"><p>Visual Branding & Identity</p></div>
+                <div class="tag-black"><p>Visual Branding</p></div>
+                <div class="tag-black"><p>Identity</p></div>
+              </div>
+            </div>
+            <a href="work-details.html" class="size-[60px] sm:flex hidden items-center justify-center bg-transparent rounded-full border border-black duration-500 hover:bg-black group">
+              <i class="ph ph-arrow-right text-[32px] leading-7 text-black group-hover:text-white mt-0.5 duration-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card portfolio-card-3 w-full">
+        <a href="work-details.html" class="flex">
+          <img 
+            class="w-full aspect-[6/4] lg:aspect-auto lg:h-screen h-auto object-cover object-center" 
+            src="assets/img/project-img9.webp" 
+            alt="Fano" 
+          />
+        </a>
+        <div class="container relative">
+          <div class="project-card-content absolute left-4 sm:bottom-6 bottom-4 flex items-center justify-between bg-white/50 lg:py-2 lg:pr-2 lg:pl-6 p-4 pt-3 rounded-16 backdrop-blur-[50px]">
+            <div class="flex lg:items-center items-start lg:flex-row flex-col lg:gap-6 gap-2">
+              <h3 class="heading-h5 text-black uppercase duration-500 hover:text-primary">
+                Fano
+              </h3>
+              <div class="flex items-center flex-wrap flex-1 gap-2">
+                <div class="tag-black"><p>UI/UX Design</p></div>
+                <div class="tag-black"><p>Mobile Experience</p></div>
+                <div class="tag-black"><p>Identity</p></div>
+              </div>
+            </div>
+            <a href="work-details.html" class="size-[60px] sm:flex hidden items-center justify-center bg-transparent rounded-full border border-black duration-500 hover:bg-black group">
+              <i class="ph ph-arrow-right text-[32px] leading-7 text-black group-hover:text-white mt-0.5 duration-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card portfolio-card-4 w-full">
+        <a href="work-details.html" class="flex">
+          <img 
+            class="w-full aspect-[6/4] lg:aspect-auto lg:h-screen h-auto object-cover object-center" 
+            src="assets/img/project-img5.webp" 
+            alt="Crypto Pops" 
+          />
+        </a>
+        <div class="container relative">
+          <div class="project-card-content absolute left-4 sm:bottom-6 bottom-4 flex items-center justify-between bg-white/50 lg:py-2 lg:pr-2 lg:pl-6 p-4 pt-3 rounded-16 backdrop-blur-[50px]">
+            <div class="flex lg:items-center items-start lg:flex-row flex-col lg:gap-6 gap-2">
+              <h3 class="heading-h5 text-black uppercase duration-500 hover:text-primary">
+                Crypto Pops
+              </h3>
+              <div class="flex items-center flex-wrap flex-1 gap-2">
+                <div class="tag-black"><p>Visual Branding & Identity</p></div>
+                <div class="tag-black"><p>Visual Branding</p></div>
+                <div class="tag-black"><p>Identity</p></div>
+              </div>
+            </div>
+            <a href="work-details.html" class="size-[60px] sm:flex hidden items-center justify-center bg-transparent rounded-full border border-black duration-500 hover:bg-black group">
+              <i class="ph ph-arrow-right text-[32px] leading-7 text-black group-hover:text-white mt-0.5 duration-500"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="dark" id="testimonial-sec" class="section review1-main md:pt-40 pt-20 overflow-hidden">
+    <div class="container">
+      <h2 data-animate="heading1" class="heading-h3 text-black md:mb-20 mb-10 uppercase text-center max-w-[200px] md:max-w-[500px] mx-auto">Voices of Satisfaction</h2>
+      <div class="swiper reviewSlider lg:w-[80%] w-full pb-10">
+        <div class="swiper-wrapper h-auto">
+          <div class="swiper-slide h-full">
+            <div class="slide-inr relative overflow-hidden h-full min-h-[400px] flex flex-col justify-between sm:gap-10 gap-6 bg-black/5 duration-300 lg:p-10 sm:p-6 p-5 rounded-24 cursor-ew-resize">
+              <div class="review-progress absolute top-0 left-0 h-full bg-black/10"></div>
+              <div class="relative z-10 flex flex-col gap-4">
+                <a href="./" class="md:hidden flex">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo.svg" alt="review logo" />
+                </a>
+                <h3 class="heading-h5 text-black line-clamp-4">
+                  “Kai is a true professional. His ability to take complex ideas and translate them into intuitive, visually stunning designs has been a game-changer for our brand. He not only met our expectations but elevated the entire project with his innovative approach and technical expertise.”
+                </h3>
+              </div>
+              <div class="relative z-10 flex items-center justify-between">
+                <a href="./" class="flex items-center gap-4">
+                  <img class="size-16 object-cover object-center rounded-full" src="assets/img/review-profile.webp" alt="Profile Image" />
+                  <div class="flex flex-col gap-1">
+                    <p class="text-black large font-bold">Michael Trent</p>
+                    <p class="text-black opacity-75 font-bold">Lead Designer <span>at PixelWorks Studios</span></p>
+                  </div>
+                </a>
+                <a href="./" class="md:flex hidden">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo.svg" alt="review logo" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide h-full">
+            <div class="slide-inr relative overflow-hidden h-full min-h-[400px] flex flex-col justify-between sm:gap-10 gap-6 bg-black/5 duration-300 lg:p-10 sm:p-6 p-5 rounded-24 cursor-ew-resize">
+              <div class="review-progress absolute top-0 left-0 h-full bg-black/10"></div>
+              <div class="relative z-10 flex flex-col gap-4">
+                <a href="./" class="md:hidden flex">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo2.svg" alt="review logo" />
+                </a>
+                <h3 class="heading-h5 text-black line-clamp-4">
+                  “Kai Archer is an exceptional web designer with a keen eye for detail. His creativity and technical skills transformed our outdated website into a modern, user-friendly platform that significantly improved our customer engagement.”
+                </h3>
+              </div>
+              <div class="relative z-10 flex items-center justify-between">
+                <a href="./" class="flex items-center gap-4">
+                  <img class="size-16 object-cover object-center rounded-full" src="assets/img/review-profile2.webp" alt="Profile Image" />
+                  <div class="flex flex-col gap-1">
+                    <p class="text-black large font-bold">John Mason</p>
+                    <p class="text-black opacity-75 font-bold">Marketing Director <span>at TechWave Solutions</span></p>
+                  </div>
+                </a>
+                <a href="./" class="md:flex hidden">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo2.svg" alt="review logo" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide h-full">
+            <div class="slide-inr relative overflow-hidden h-full min-h-[400px] flex flex-col justify-between sm:gap-10 gap-6 bg-black/5 duration-300 lg:p-10 sm:p-6 p-5 rounded-24 cursor-ew-resize">
+              <div class="review-progress absolute top-0 left-0 h-full bg-black/10"></div>
+              <div class="relative z-10 flex flex-col gap-4">
+                <a href="./" class="md:hidden flex">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo3.svg" alt="review logo" />
+                </a>
+                <h3 class="heading-h5 text-black line-clamp-4">
+                  "Working with Kai was a breeze. His creativity and ability to bring ideas to life made the entire process effortless and enjoyable. His responsiveness and adaptability to our feedback ensured that the end result aligned perfectly with our goals."
+                </h3>
+              </div>
+              <div class="relative z-10 flex items-center justify-between">
+                <a href="./" class="flex items-center gap-4">
+                  <img class="size-16 object-cover object-center rounded-full" src="assets/img/review-profile3.webp" alt="Profile Image" />
+                  <div class="flex flex-col gap-1">
+                    <p class="text-black large font-bold">Oliver Bennett</p>
+                    <p class="text-black opacity-75 font-bold">Senior UX Specialist <span>at Creatify Inc.</span></p>
+                  </div>
+                </a>
+                <a href="./" class="md:flex hidden">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo3.svg" alt="review logo" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide h-full">
+            <div class="slide-inr relative overflow-hidden h-full min-h-[400px] flex flex-col justify-between sm:gap-10 gap-6 bg-black/5 duration-300 lg:p-10 sm:p-6 p-5 rounded-24 cursor-ew-resize">
+              <div class="review-progress absolute top-0 left-0 h-full bg-black/10"></div>
+              <div class="relative z-10 flex flex-col gap-4">
+                <a href="./" class="md:hidden flex">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo4.svg" alt="review logo" />
+                </a>
+                <h3 class="heading-h5 text-black line-clamp-4">
+                  "Kai took our vision and transformed it into a stunning, user-friendly website that has significantly improved our online presence."
+                </h3>
+              </div>
+              <div class="relative z-10 flex items-center justify-between">
+                <a href="./" class="flex items-center gap-4">
+                  <img class="size-16 object-cover object-center rounded-full" src="assets/img/review-profile4.webp" alt="Profile Image" />
+                  <div class="flex flex-col gap-1">
+                    <p class="text-black large font-bold">Andrew Simmons</p>
+                    <p class="text-black opacity-75 font-bold">Marketing Director <span>at Horizon Digital Agency</span></p>
+                  </div>
+                </a>
+                <a href="./" class="md:flex hidden">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo4.svg" alt="review logo" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide h-full">
+            <div class="slide-inr relative overflow-hidden h-full min-h-[400px] flex flex-col justify-between sm:gap-10 gap-6 bg-black/5 duration-300 lg:p-10 sm:p-6 p-5 rounded-24 cursor-ew-resize">
+              <div class="review-progress absolute top-0 left-0 h-full bg-black/10"></div>
+              <div class="relative z-10 flex flex-col gap-4">
+                <a href="./" class="md:hidden flex">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo5.svg" alt="review logo" />
+                </a>
+                <h3 class="heading-h5 text-black line-clamp-4">
+                  "Kai took our vision and transformed it into a stunning, user-friendly website that has significantly improved our online presence. The design is not only visually appealing but also highly functional, which has made navigating our site much more intuitive for our users."
+                </h3>
+              </div>
+              <div class="relative z-10 flex items-center justify-between">
+                <a href="./" class="flex items-center gap-4">
+                  <img class="size-16 object-cover object-center rounded-full" src="assets/img/review-profile5.webp" alt="Profile Image" />
+                  <div class="flex flex-col gap-1">
+                    <p class="text-black large font-bold">Ethan Cole</p>
+                    <p class="text-black opacity-75 font-bold">Product Manager <span>at NextGen Tech Solutions</span></p>
+                  </div>
+                </a>
+                <a href="./" class="md:flex hidden">
+                  <img class="h-8 w-auto object-contain" src="assets/img/review-logo5.svg" alt="review logo" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination !top-auto !bottom-0 flex items-center justify-center gap-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services-sec" data-theme="light" class="section md:py-40 py-20">
+    <div class="services-marquee w-full overflow-hidden md:mb-20 mb-10">
+      <div class="marquee-slider flex">
+        <ul class="marquee-list flex flex-nowrap gap-4">
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="flex flex-col gap-6">
+        <div class="relative flex flex-col gap-3 group">
+          <h2 class="heading-h3 uppercase text-black duration-300 md:group-hover:text-primary">
+            <sup>1</sup> <span data-animate="heading1" class="font-bold inline">Web Design</span>
+          </h2>
+          <div
+            class="lg:absolute lg:right-0 lg:top-full rounded-24 flex flex-col lg:bg-black pl-4 lg:px-6 lg:py-4 lg:w-[280px] lg:h-[280px] duration-1000 z-10 lg:invisible lg:opacity-0 lg:group-hover:top-0 lg:group-hover:visible lg:group-hover:opacity-100">
+            <p class="base text-black/75 lg:text-white/75">Custom Website Development</p>
+            <p class="base text-black/75 lg:text-white/75">Responsive Design</p>
+            <p class="base text-black/75 lg:text-white/75">Wireframing & Prototyping</p>
+            <p class="base text-black/75 lg:text-white/75">CMS Integration</p>
+            <p class="base text-black/75 lg:text-white/75">Cross-Browser Compatibility</p>
+          </div>
+        </div>
+        <div class="relative flex flex-col gap-3 group">
+          <h2 class="heading-h3 uppercase text-black duration-300 md:group-hover:text-primary">
+            <sup>2</sup> <span data-animate="heading1" class="font-bold inline">UI/UX Design</span>
+          </h2>
+          <div
+            class="lg:absolute lg:right-0 lg:top-full rounded-24 flex flex-col lg:bg-black pl-4 lg:px-6 lg:py-4 lg:w-[280px] lg:h-[280px] duration-1000 z-10 lg:invisible lg:opacity-0 lg:group-hover:top-0 lg:group-hover:visible lg:group-hover:opacity-100">
+            <p class="base text-black/75 lg:text-white/75">User Research & Analysis</p>
+            <p class="base text-black/75 lg:text-white/75">Wireframes & Mockups</p>
+            <p class="base text-black/75 lg:text-white/75">Interactive Prototyping</p>
+            <p class="base text-black/75 lg:text-white/75">Usability Testing</p>
+            <p class="base text-black/75 lg:text-white/75">High-Fidelity Designs</p>
+          </div>
+        </div>
+        <div class="relative flex flex-col gap-3 group">
+          <h2 class="heading-h3 uppercase text-black duration-300 md:group-hover:text-primary">
+            <sup>3</sup> <span data-animate="heading1" class="font-bold inline">Brand Identity Design</span>
+          </h2>
+          <div
+            class="lg:absolute lg:right-0 lg:top-full rounded-24 flex flex-col lg:bg-black pl-4 lg:px-6 lg:py-4 lg:w-[280px] lg:h-[280px] duration-1000 z-10 lg:invisible lg:opacity-0 lg:group-hover:top-0 lg:group-hover:visible lg:group-hover:opacity-100">
+            <p class="base text-black/75 lg:text-white/75">Logo Design</p>
+            <p class="base text-black/75 lg:text-white/75">Color Palette & Typography</p>
+            <p class="base text-black/75 lg:text-white/75">Brand Guidelines</p>
+            <p class="base text-black/75 lg:text-white/75">Stationery Design</p>
+            <p class="base text-black/75 lg:text-white/75">Visual Consistency</p>
+          </div>
+        </div>
+        <div class="relative flex flex-col gap-3 group">
+          <h2 class="heading-h3 uppercase text-black duration-300 md:group-hover:text-primary">
+            <sup>4</sup> <span data-animate="heading1" class="font-bold inline">Landing Page Design</span>
+          </h2>
+          <div
+            class="lg:absolute lg:right-0 lg:top-full rounded-24 flex flex-col lg:bg-black pl-4 lg:px-6 lg:py-4 lg:w-[280px] lg:h-[280px] duration-1000 z-10 lg:invisible lg:opacity-0 lg:group-hover:top-0 lg:group-hover:visible lg:group-hover:opacity-100">
+            <p class="base text-black/75 lg:text-white/75">Conversion-Focused Layout</p>
+            <p class="base text-black/75 lg:text-white/75">A/B Testing</p>
+            <p class="base text-black/75 lg:text-white/75">Optimized Load Speed</p>
+            <p class="base text-black/75 lg:text-white/75">Content & Copywriting</p>
+            <p class="base text-black/75 lg:text-white/75">Mobile Optimization</p>
+          </div>
+        </div>
+        <div class="relative flex flex-col gap-3 group">
+          <h2 class="heading-h3 uppercase text-black duration-300 md:group-hover:text-primary">
+            <sup>5</sup> <span data-animate="heading1" class="font-bold inline">SEO</span>
+          </h2>
+          <div
+            class="lg:absolute lg:right-0 lg:-bottom-full rounded-24 flex flex-col lg:bg-black pl-4 lg:px-6 lg:py-4 lg:w-[280px] lg:h-[280px] duration-1000 z-10 lg:invisible lg:opacity-0 lg:group-hover:bottom-0 lg:group-hover:visible lg:group-hover:opacity-100">
+            <p class="base text-black/75 lg:text-white/75">Keyword Research</p>
+            <p class="base text-black/75 lg:text-white/75">On-Page SEO</p>
+            <p class="base text-black/75 lg:text-white/75">Technical SEO</p>
+            <p class="base text-black/75 lg:text-white/75">Content Strategy</p>
+            <p class="base text-black/75 lg:text-white/75">Performance Tracking</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-theme="light" class="section relative md:py-40 py-20 overflow-hidden">
+    <div class="cta-marquee bg-black/5 absolute left-0 top-0 w-full overflow-hidden">
+      <div class="marquee-slider flex">
+        <ul class="marquee-list flex flex-nowrap gap-10 p-1.5">
+        </ul>
+      </div>
+    </div>
+    <div class="container sm:px-0">
+      <div class="flex items-center justify-between flex-wrap gap-3 sm:gap-6">
+        <h2 data-animate="heading1" class="heading-h3 text-black lg:w-[40%] md:w-1/2 w-full uppercase inline">Let’s Create Something Amazing Together!</h2>
+        <p data-animate="up" class="base text-black/75 md:w-[22%] w-full">
+          Ready to bring your ideas to life? Let’s collaborate to create something truly exceptional.
+        </p>
+        <div class="cta-marquee2 w-full flex sm:hidden">
+          <div class="marquee-slider flex">
+            <ul class="marquee-list flex flex-nowrap gap-10">
+            </ul>
+          </div>
+        </div>
+        <a 
+          href='/' 
+          class='theme-btn btn-large group !hidden sm:!flex flex-col items-center justify-center gap-1 lg:size-[180px] md:size-[150px] size-[130px] !rounded-full'
+        >
+          <span class='font-bold md:text-[20px] text-[16px]'>Let's Collaborate</span>
+          <span class='relative size-6 md:size-8 flex items-center justify-center flex-col overflow-hidden'>
+            <i class='ph ph-arrow-up-right absolute text-white md:text-[32px] md:leading-8 text-[24px] leading-6 duration-500 translate-y-0 translate-x-0 group-hover:-translate-y-full group-hover:translate-x-full'></i>
+            <i class='ph ph-arrow-up-right absolute text-white md:text-[32px] md:leading-8 text-[24px] leading-6 duration-500 -translate-x-full translate-y-full group-hover:translate-y-0 group-hover:translate-x-0'></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <footer data-theme="dark" class="relative bg-black pt-10 pb-[114px] sm:pb-20 md:pb-10">
+    <div class="footer-marquee bg-white/10 absolute w-full left-0 lg:bottom-[154px] xl:bottom-[184px] md:bottom-[123px] sm:bottom-[136px] 2xs:bottom-[168px] xs:bottom-[150px] bottom-[146px] z-10 overflow-hidden backdrop-blur-[25px]">
+      <div class="marquee-slider flex">
+        <ul class="marquee-list flex flex-nowrap gap-10 p-1.5">
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-menu hidden md:flex items-center justify-between flex-wrap">
+        <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Home</a>
+        <a href="#about-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">About</a>
+        <a href="work.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Work</a>
+        <a href="#testimonial-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Testimonials</a>
+        <a href="#services-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Services</a>
+        <a href="blog.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Blog</a>
+        <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Contact</a>
+      </div>
+      <div class="flex md:hidden justify-between">
+        <div class="footer-menu flex flex-col gap-2">
+          <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Home</a>
+          <a href="#about-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">About</a>
+          <a href="work.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Work</a>
+          <a href="#testimonial-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Testimonials</a>
+        </div>
+        <div class="footer-menu flex flex-col gap-2">
+          <a href="#services-sec" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Services</a>
+          <a href="blog.html" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Blog</a>
+          <a href="./" class="menu-item text-[20px] leading-[110%] text-white font-bold tracking-[-0.01em] uppercase duration-500">Contact</a>
+        </div>
+      </div>
+      <div class="flex justify-between md:flex-row flex-col md:py-40 py-10 gap-6">
+        <h3 class='heading-h5 text-white md:w-[40%] w-full uppercase'>
+          Join my 5-day email series for exclusive tips
+        </h3>
+        <form class="flex flex-col gap-4 md:w-1/2 w-full">
+          <input 
+            class="base text-white bg-white/10 py-3 px-6 rounded-50 outline-none duration-500 placeholder:text-white/50 focus:outline-none focus:bg-white/25"
+            type='email' 
+            name='email' 
+            autocomplete="email"
+            placeholder='Enter your email'
+          />
+          <button type="submit" class='theme-btn btn-small !text-[16px] w-full'>
+            Get Exclusive Tips
+          </button>
+          <p class='text-white/50'>
+            No spam, just pure value-packed content.
+          </p>
+        </form>
+      </div>
+      <div class="flex justify-between flex-wrap gap-6 md:pb-20 pb-10">
+        <p class="text-white/75">
+          © <span id="current-year"></span><br />
+          <a 
+            rel="noopener" 
+            href="/" 
+            target="_blank" 
+            class="text-primary font-bold duration-300 hover:text-white"
+          >
+            ZAISH
+          </a>
+        </p>
+        <p class="text-white/75">
+          Designed & Developed<br /> by 
+          <a 
+            rel="noopener"
+            href="/" 
+            target="_blank"
+            class="text-primary font-bold duration-300 hover:text-white"
+          >
+            ZAISH
+          </a>
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="./" class="flex group">
+            <i class="ph ph-instagram-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-dribbble-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-behance-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+          <a href="./" class="flex group">
+            <i class="ph ph-linkedin-logo text-[32px] text-white/50 duration-300 group-hover:text-white"></i>
+          </a>
+        </div>
+      </div>
+      <a href="./" class="flex">
+        <img src="assets/img/logo.webp" alt="logo" class="w-full h-auto object-contain" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/libs/swiper/swiper-min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script src="assets/js/project-cards-animation.js"></script>
+  <script src="assets/js/animation.js"></script>
+  <script src="assets/js/review-section-animation.js"></script>
+  <script src="assets/js/loader.js"></script>
+</body>
+</html>
